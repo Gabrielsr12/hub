@@ -27,7 +27,7 @@ HUB.utils = {
   },
 
   initials(title) {
-    return String(title || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
+    return String(title || '?').trim().split(/\s+/).filter(w => /^[\p{L}\p{N}]/u.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
   },
 
   // Cor estável por nome, para miniaturas sem imagem.
