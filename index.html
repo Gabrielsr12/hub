@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HUB de Projetos</title>
+  <meta name="description" content="Hub pessoal para organizar projetos feitos com o Claude e outras IAs.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Aplica o tema salvo antes de renderizar, para evitar "piscar".
+    try {
+      var t = JSON.parse(localStorage.getItem('hub:data') || '{}');
+      if (t.settings && t.settings.theme) document.documentElement.dataset.theme = t.settings.theme;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">▦</span>
+      <span class="brand-name">HUB</span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Seções">
+      <button class="tab is-active" role="tab" data-tab="projects" aria-selected="true">Projetos</button>
+      <button class="tab" role="tab" data-tab="portfolio" aria-selected="false">Portfólio</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" id="btn-export" title="Baixar backup em JSON">Exportar</button>
+      <label class="btn btn-ghost" title="Restaurar backup JSON">
+        Importar
+        <input type="file" id="input-import" accept="application/json,.json" hidden>
+      </label>
+      <button class="btn btn-icon" id="btn-theme" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+        <span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== ABA PROJETOS ===== -->
+    <section id="tab-projects" class="tab-panel" role="tabpanel">
+      <div class="stats" id="stats"></div>
+
+      <div class="toolbar">
+        <input type="search" id="filter-search" class="input" placeholder="Buscar projeto, tag ou descrição…">
+        <select id="filter-status" class="input">
+          <option value="">Todos os status</option>
+          <option value="andamento">Em andamento</option>
+          <option value="pausado">Pausado</option>
+          <option value="finalizado">Finalizado</option>
+        </select>
+        <select id="filter-source" class="input">
+          <option value="">Todas as origens</option>
+          <option value="claude">Claude</option>
+          <option value="externa">IA externa</option>
+        </select>
+        <select id="filter-sort" class="input">
+          <option value="updated">Atualizados recentemente</option>
+          <option value="progress">Maior progresso</option>
+          <option value="title">Nome (A–Z)</option>
+        </select>
+        <button class="btn btn-primary" id="btn-new">+ Novo projeto</button>
+      </div>
+
+      <div class="grid" id="project-grid"></div>
+      <p class="empty" id="empty-state" hidden>Nenhum projeto por aqui ainda. Clique em <strong>+ Novo projeto</strong> para começar.</p>
+    </section>
+
+    <!-- ===== ABA PORTFÓLIO ===== -->
+    <section id="tab-portfolio" class="tab-panel" role="tabpanel" hidden>
+      <div class="portfolio-hero" id="portfolio-hero"></div>
+
+      <div class="section-head">
+        <h2>Projetos que vão para o portfólio</h2>
+        <button class="btn btn-ghost" id="btn-export-portfolio" title="JSON só com os projetos marcados para o portfólio">Exportar lista do portfólio</button>
+      </div>
+      <p class="muted">Marque “Incluir no portfólio” no formulário de qualquer projeto para ele aparecer aqui.</p>
+      <div class="grid" id="portfolio-grid"></div>
+      <p class="empty" id="portfolio-empty" hidden>Nenhum projeto marcado para o portfólio ainda.</p>
+    </section>
+  </main>
+
+  <!-- ===== MODAL DE PROJETO ===== -->
+  <dialog id="project-dialog" class="dialog">
+    <form id="project-form" method="dialog">
+      <header class="dialog-head">
+        <h2 id="dialog-title">Novo projeto</h2>
+        <button type="button" class="btn btn-icon" data-close aria-label="Fechar">✕</button>
+      </header>
+
+      <div class="dialog-body">
+        <input type="hidden" name="id">
+
+        <label class="field">
+          <span>Nome do projeto *</span>
+          <input class="input" name="title" required maxlength="80">
+        </label>
+
+        <label class="field">
+          <span>Descrição</span>
+          <textarea class="input" name="description" rows="3" maxlength="600"></textarea>
+        </label>
+
+        <div class="field">
+          <span>Miniatura</span>
+          <div class="thumb-picker">
+            <div class="thumb-preview" id="thumb-preview"></div>
+            <div class="thumb-inputs">
+              <input class="input" name="thumbnail" placeholder="URL da imagem (https://…)">
+              <label class="btn btn-ghost btn-sm">
+                Enviar imagem
+                <input type="file" id="thumb-file" accept="image/*" hidden>
+              </label>
+              <button type="button" class="btn btn-ghost btn-sm" id="thumb-clear">Remover</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="field">
+            <span>Status</span>
+            <select class="input" name="status">
+              <option value="andamento">Em andamento</option>
+              <option value="pausado">Pausado</option>
+              <option value="finalizado">Finalizado</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Progresso: <output id="progress-out">0</output>%</span>
+            <input type="range" name="progress" min="0" max="100" step="5" value="0">
+          </label>
+        </div>
+
+        <div class="row">
+          <label class="field">
+            <span>Feito com</span>
+            <select class="input" name="source">
+              <option value="claude">Claude</option>
+              <option value="externa">IA externa</option>
+            </select>
+          </label>
+          <label class="field" id="ai-name-field">
+            <span>Qual IA?</span>
+            <input class="input" name="aiName" placeholder="ex.: ChatGPT, Gemini, Copilot">
+          </label>
+        </div>
+
+        <div class="row">
+          <label class="field">
+            <span>GitHub</span>
+            <input class="input" name="github" inputmode="url" placeholder="https://github.com/…">
+          </label>
+          <label class="field">
+            <span>Vercel / site no ar</span>
+            <input class="input" name="vercel" inputmode="url" placeholder="https://….vercel.app">
+          </label>
+        </div>
+
+        <div class="field">
+          <span>Outros links</span>
+          <div id="other-links"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-add-link">+ Adicionar link</button>
+        </div>
+
+        <label class="field">
+          <span>Tags (separadas por vírgula)</span>
+          <input class="input" name="tags" placeholder="react, api, estudo">
+        </label>
+
+        <label class="check">
+          <input type="checkbox" name="inPortfolio">
+          <span>Incluir no portfólio</span>
+        </label>
+      </div>
+
+      <footer class="dialog-foot">
+        <button type="button" class="btn btn-danger" id="btn-delete">Excluir</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Ordem importa: utilitários → dados → interface → inicialização -->
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
