@@ -159,7 +159,9 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px; }
   background: var(--bg-elev-2);
   display: grid; place-items: center;
 }
-.folder-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.folder-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Logos e ícones quadrados aparecem inteiros, sem corte */
+.folder-thumb img.is-logo, .thumb-preview img.is-logo { object-fit: contain; padding: 12px; }
 .thumb-fallback {
   width: 100%; height: 100%; display: grid; place-items: center;
   font-size: 40px; font-weight: 800; color: #fff; letter-spacing: .04em;

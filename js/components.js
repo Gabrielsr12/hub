@@ -9,7 +9,7 @@ window.HUB = window.HUB || {};
 
   function thumb(p) {
     const src = safeUrl(p.thumbnail, true);
-    if (src) return `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy" onerror="this.replaceWith(HUB.components.fallbackNode(this.alt))">`;
+    if (src) return `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy" onload="if(this.naturalWidth/this.naturalHeight<1.3)this.classList.add('is-logo')" onerror="this.replaceWith(HUB.components.fallbackNode(this.alt))">`;
     return `<div class="thumb-fallback" style="background:${colorFor(p.title)}">${esc(initials(p.title))}</div>`;
   }
 
