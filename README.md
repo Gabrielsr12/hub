@@ -38,6 +38,16 @@ No campo **"Como aparece no portfólio"** de cada projeto você define nome, tip
 
 Backup: em **⚙** você exporta/importa um `.json` com tudo.
 
+## Miniaturas (print dos sites)
+
+Cada projeto com link da Vercel (ou outro link) ganha como miniatura um **print da página inicial do site**. Quem tira os prints é o GitHub Actions (`.github/workflows/screenshots.yml`), que salva em `assets/shots/<id>.jpg`:
+
+- sempre que o `data/projects.json` muda (ou seja, depois de cada **Publicar**);
+- toda segunda-feira, para acompanhar as mudanças dos sites;
+- quando você quiser: aba **Actions → Prints dos projetos → Run workflow**.
+
+Se você colocar uma imagem própria no campo "Miniatura", ela tem prioridade sobre o print. Projetos sem site mostram as iniciais.
+
 ## Publicar no GitHub Pages
 
 1. Crie um repositório no GitHub (ex.: `hub`) e envie estes arquivos.
@@ -52,6 +62,8 @@ Também funciona na Vercel: importe o repositório e publique sem configuração
 index.html          estrutura da página, abas e formulário
 css/styles.css      visual; cores dos temas nas variáveis no topo
 js/utils.js         funções auxiliares (ids, segurança de links, imagens, download)
+assets/shots/       prints dos sites (gerados automaticamente)
+scripts/screenshots.mjs  script que tira os prints
 data/projects.json  lista oficial de projetos (lida pelo HUB e pelo portfólio)
 js/github.js        publicação do data/projects.json pela API do GitHub
 js/store.js         dados: formato do projeto, salvar/carregar, migrações

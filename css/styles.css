@@ -160,6 +160,8 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px; }
   display: grid; place-items: center;
 }
 .folder-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Prints de site: mostra o topo da página */
+.folder-thumb img.is-shot { object-position: top center; }
 /* Logos e ícones quadrados aparecem inteiros, sem corte */
 .folder-thumb img.is-logo, .thumb-preview img.is-logo { object-fit: contain; padding: 12px; }
 .thumb-fallback {
