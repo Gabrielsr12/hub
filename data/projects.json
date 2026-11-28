@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updatedAt": "2026-11-28T16:22:48.562Z",
+  "updatedAt": "2026-11-28T17:06:12.934Z",
   "portfolio": {
     "id": "portfolio",
     "title": "Meu Portfólio",
@@ -19,6 +19,19 @@
       "portfólio"
     ],
     "inPortfolio": false,
+    "portfolioInfo": {
+      "title": "",
+      "tipo": {
+        "pt": "",
+        "en": ""
+      },
+      "desc": {
+        "pt": "",
+        "en": ""
+      },
+      "stack": [],
+      "cor": ""
+    },
     "createdAt": "2026-11-28T16:22:48.562Z",
     "updatedAt": "2026-11-28T16:22:48.562Z",
     "finishedAt": null
@@ -32,7 +45,10 @@
       "status": "andamento",
       "progress": 80,
       "source": "claude",
+      "aiName": "",
       "links": {
+        "github": "https://github.com/Gabrielsr12/bato-landing-page",
+        "vercel": "https://bato-cardapio.vercel.app",
         "others": [
           {
             "label": "Site antigo",
@@ -46,17 +62,13 @@
             "label": "Batô Finanças",
             "url": "https://github.com/Gabrielsr12/bato-financas"
           }
-        ],
-        "github": "https://github.com/Gabrielsr12/bato-landing-page",
-        "vercel": "https://bato-cardapio.vercel.app"
+        ]
       },
       "tags": [
         "batô",
         "cardápio",
         "pedidos"
       ],
-      "createdAt": "2026-11-28T16:22:48.562Z",
-      "updatedAt": "2026-11-28T16:22:48.562Z",
       "inPortfolio": true,
       "portfolioInfo": {
         "title": "Batô — Cardápio digital",
@@ -76,7 +88,10 @@
           "Redis"
         ],
         "cor": "#7C3FC4"
-      }
+      },
+      "createdAt": "2026-11-28T16:22:48.562Z",
+      "updatedAt": "2026-11-28T16:22:48.562Z",
+      "finishedAt": null
     },
     {
       "id": "p-stub",
@@ -86,18 +101,17 @@
       "status": "andamento",
       "progress": 80,
       "source": "claude",
+      "aiName": "",
       "links": {
-        "others": [],
         "github": "https://github.com/Gabrielsr12/stub",
-        "vercel": "https://stub-taupe.vercel.app"
+        "vercel": "https://stub-taupe.vercel.app",
+        "others": []
       },
       "tags": [
         "pwa",
         "filmes",
         "séries"
       ],
-      "createdAt": "2026-11-28T16:22:48.562Z",
-      "updatedAt": "2026-11-28T16:22:48.562Z",
       "inPortfolio": true,
       "portfolioInfo": {
         "title": "Stub - um diário de cinema",
@@ -117,28 +131,31 @@
           "Redis"
         ],
         "cor": "#2ECC71"
-      }
+      },
+      "createdAt": "2026-11-28T16:22:48.562Z",
+      "updatedAt": "2026-11-28T16:22:48.562Z",
+      "finishedAt": null
     },
     {
       "id": "p-pit-wall",
       "title": "Pit Wall — F1 Stats",
       "description": "Painel de estatísticas de Fórmula 1.",
+      "thumbnail": "",
       "status": "andamento",
       "progress": 80,
       "source": "claude",
+      "aiName": "",
       "links": {
-        "others": [],
         "github": "https://github.com/Gabrielsr12/pit-wall",
-        "vercel": "https://pit-wall-f1-stats.vercel.app"
+        "vercel": "https://pit-wall-f1-stats.vercel.app",
+        "others": []
       },
       "tags": [
         "f1",
         "vite",
         "estatísticas"
       ],
-      "createdAt": "2026-11-28T16:22:48.562Z",
-      "updatedAt": "2026-11-28T16:22:48.562Z",
-      "inPortfolio": true,
+      "inPortfolio": false,
       "portfolioInfo": {
         "title": "Pit Wall",
         "tipo": {
@@ -154,8 +171,11 @@
           "Vite",
           "JavaScript"
         ],
-        "cor": "#E0313A"
-      }
+        "cor": "#e0313a"
+      },
+      "createdAt": "2026-11-28T16:22:48.562Z",
+      "updatedAt": "2026-11-28T16:32:05.973Z",
+      "finishedAt": null
     },
     {
       "id": "p-cadeado-pass",
@@ -176,9 +196,6 @@
         "css",
         "javascript"
       ],
-      "createdAt": "2026-11-28T16:22:48.562Z",
-      "updatedAt": "2026-11-28T16:22:48.562Z",
-      "finishedAt": "2026-11-28T16:22:48.562Z",
       "inPortfolio": true,
       "portfolioInfo": {
         "title": "Cadeado PASS",
@@ -196,7 +213,10 @@
           "JavaScript"
         ],
         "cor": "#4070F4"
-      }
+      },
+      "createdAt": "2026-11-28T16:22:48.562Z",
+      "updatedAt": "2026-11-28T16:22:48.562Z",
+      "finishedAt": "2026-11-28T16:22:48.562Z"
     },
     {
       "id": "p-notepad-online",
@@ -217,9 +237,6 @@
         "css",
         "javascript"
       ],
-      "createdAt": "2026-11-28T16:22:48.562Z",
-      "updatedAt": "2026-11-28T16:22:48.562Z",
-      "finishedAt": "2026-11-28T16:22:48.562Z",
       "inPortfolio": true,
       "portfolioInfo": {
         "title": "Notepad Online",
@@ -237,7 +254,10 @@
           "JavaScript"
         ],
         "cor": "#2ECC71"
-      }
+      },
+      "createdAt": "2026-11-28T16:22:48.562Z",
+      "updatedAt": "2026-11-28T16:22:48.562Z",
+      "finishedAt": "2026-11-28T16:22:48.562Z"
     },
     {
       "id": "p-radar-bato",
@@ -247,10 +267,11 @@
       "status": "andamento",
       "progress": 80,
       "source": "claude",
+      "aiName": "",
       "links": {
-        "others": [],
         "github": "https://github.com/Gabrielsr12/radar-bato",
-        "vercel": "https://radar-bato.vercel.app"
+        "vercel": "https://radar-bato.vercel.app",
+        "others": []
       },
       "tags": [
         "next.js",
@@ -258,75 +279,121 @@
         "bot",
         "batô"
       ],
+      "inPortfolio": false,
+      "portfolioInfo": {
+        "title": "",
+        "tipo": {
+          "pt": "",
+          "en": ""
+        },
+        "desc": {
+          "pt": "",
+          "en": ""
+        },
+        "stack": [],
+        "cor": ""
+      },
       "createdAt": "2026-11-28T16:22:48.562Z",
       "updatedAt": "2026-11-28T16:22:48.562Z",
-      "inPortfolio": false
+      "finishedAt": null
     },
     {
       "id": "p-rumo",
       "title": "Rumo — planejador de viagens",
       "description": "Monte uma viagem adicionando lugares e veja no mapa a sequência, as rotas reais, distâncias, tempos, meios de transporte, a agenda de cada dia e alertas de horário.",
+      "thumbnail": "",
       "status": "andamento",
       "progress": 80,
       "source": "claude",
+      "aiName": "",
       "links": {
-        "others": [],
         "github": "https://github.com/Gabrielsr12/rumo-travel",
-        "vercel": "https://rumo-viagens.vercel.app"
+        "vercel": "https://rumo-viagens.vercel.app",
+        "others": []
       },
       "tags": [
         "viagem",
         "next.js",
         "mapa"
       ],
+      "inPortfolio": true,
+      "portfolioInfo": {
+        "title": "",
+        "tipo": {
+          "pt": "",
+          "en": ""
+        },
+        "desc": {
+          "pt": "",
+          "en": ""
+        },
+        "stack": [],
+        "cor": "#4070f4"
+      },
       "createdAt": "2026-11-28T16:22:48.562Z",
-      "updatedAt": "2026-11-28T16:22:48.562Z",
-      "inPortfolio": false
+      "updatedAt": "2026-11-28T16:40:33.713Z",
+      "finishedAt": null
     },
     {
       "id": "p-valorant-protocolo",
       "title": "Valorant Protocolo",
       "description": "Projeto de Valorant, com uma API pessoal (vlrggapi) para os dados.",
+      "thumbnail": "",
       "status": "andamento",
       "progress": 80,
       "source": "claude",
+      "aiName": "",
       "links": {
+        "github": "",
+        "vercel": "https://valorant-protocolo.vercel.app",
         "others": [
           {
             "label": "API (vlrggapi)",
             "url": "https://vlrggapi-pessoal.vercel.app"
           }
-        ],
-        "github": "",
-        "vercel": "https://valorant-protocolo.vercel.app"
+        ]
       },
       "tags": [
         "valorant",
         "games"
       ],
+      "inPortfolio": false,
+      "portfolioInfo": {
+        "title": "",
+        "tipo": {
+          "pt": "",
+          "en": ""
+        },
+        "desc": {
+          "pt": "",
+          "en": ""
+        },
+        "stack": [],
+        "cor": ""
+      },
       "createdAt": "2026-11-28T16:22:48.562Z",
       "updatedAt": "2026-11-28T16:22:48.562Z",
-      "inPortfolio": false
+      "finishedAt": null
     },
     {
       "id": "p-giro",
       "title": "Giro — newsletter",
       "description": "Newsletter de notícias do Brasil: landing page e API serverless que busca notícias automaticamente, separadas por tema (Poder, Dinheiro, Tela & Código, Cultura, Campo).",
+      "thumbnail": "",
       "status": "andamento",
       "progress": 80,
       "source": "claude",
+      "aiName": "",
       "links": {
-        "others": [],
         "github": "https://github.com/Gabrielsr12/giro-news",
-        "vercel": "https://giro-newsletter.vercel.app"
+        "vercel": "https://giro-newsletter.vercel.app",
+        "others": []
       },
       "tags": [
         "notícias",
         "newsletter",
         "api"
       ],
-      "createdAt": "2026-11-28T16:22:48.562Z",
-      "updatedAt": "2026-11-28T16:22:48.562Z",
       "inPortfolio": false,
       "portfolioInfo": {
         "title": "Giro",
@@ -345,28 +412,47 @@
           "Serverless"
         ],
         "cor": "#96631C"
-      }
+      },
+      "createdAt": "2026-11-28T16:22:48.562Z",
+      "updatedAt": "2026-11-28T16:22:48.562Z",
+      "finishedAt": null
     },
     {
       "id": "p-hub",
       "title": "HUB de Projetos",
       "description": "Este hub: organiza meus projetos com o Claude e outras IAs, com progresso, links e portfólio.",
+      "thumbnail": "",
       "status": "andamento",
       "progress": 70,
       "source": "claude",
+      "aiName": "",
       "links": {
-        "others": [],
         "github": "https://github.com/Gabrielsr12/hub",
-        "vercel": "https://gabrielsr12.github.io/hub/"
+        "vercel": "https://gabrielsr12.github.io/hub/",
+        "others": []
       },
       "tags": [
         "html",
         "css",
         "js"
       ],
+      "inPortfolio": false,
+      "portfolioInfo": {
+        "title": "",
+        "tipo": {
+          "pt": "",
+          "en": ""
+        },
+        "desc": {
+          "pt": "",
+          "en": ""
+        },
+        "stack": [],
+        "cor": ""
+      },
       "createdAt": "2026-11-28T16:22:48.562Z",
       "updatedAt": "2026-11-28T16:22:48.562Z",
-      "inPortfolio": false
+      "finishedAt": null
     }
   ]
 }
