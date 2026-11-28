@@ -25,6 +25,7 @@ window.HUB = window.HUB || {};
     if (p.source === 'externa') {
       return `<span class="badge badge-externa">${esc(p.aiName || 'IA externa')}</span>`;
     }
+    if (p.source === 'manual') return `<span class="badge badge-manual">Sem IA</span>`;
     return `<span class="badge badge-claude">Claude</span>`;
   }
 
@@ -103,10 +104,11 @@ window.HUB = window.HUB || {};
     const done = projects.filter(p => p.status === 'finalizado').length;
     const doing = projects.filter(p => p.status === 'andamento').length;
     const claude = projects.filter(p => p.source === 'claude').length;
+    const ext = projects.filter(p => p.source === 'externa').length;
     const avg = total ? Math.round(projects.reduce((s, p) => s + p.progress, 0) / total) : 0;
     const item = (v, l) => `<div class="stat"><div class="stat-value">${v}</div><div class="stat-label">${l}</div></div>`;
     return item(total, 'Projetos') + item(doing, 'Em andamento') + item(done, 'Finalizados')
-      + item(`${claude}/${total - claude}`, 'Claude / IA externa') + item(avg + '%', 'Progresso médio');
+      + item(`${claude}/${ext}`, 'Claude / IA externa') + item(avg + '%', 'Progresso médio');
   }
 
   function otherLinkRow(l = {}) {

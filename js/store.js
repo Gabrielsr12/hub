@@ -1,17 +1,24 @@
 /* Camada de dados.
-   Hoje salva no localStorage do navegador. Para trocar por um backend
-   no futuro (Supabase, Firebase, API própria…), basta reescrever
-   load() e persist() mantendo o mesmo formato de dados. */
+
+   De onde vêm os projetos:
+   - data/projects.json (no repositório) é a lista OFICIAL. É ela que o
+     portfólio lê. O HUB carrega esse arquivo ao abrir.
+   - O navegador guarda uma cópia (localStorage) para você editar.
+   - Ao editar, a cópia fica "com alterações não publicadas" até você
+     clicar em Publicar (ou automaticamente, se estiver configurado),
+     que grava o data/projects.json no GitHub (ver js/github.js). */
 window.HUB = window.HUB || {};
 
 (function () {
   const KEY = 'hub:data';
-  const SCHEMA_VERSION = 1;
+  const SCHEMA_VERSION = 2;
+  const DATA_URL = 'data/projects.json';
   const listeners = [];
 
   // Formato de um projeto. Novos campos entram aqui com valor padrão.
   function normalizeProject(p = {}) {
     const now = new Date().toISOString();
+    const pi = p.portfolioInfo || {};
     return {
       id: p.id || HUB.utils.uid(),
       title: p.title || 'Sem nome',
@@ -19,7 +26,7 @@ window.HUB = window.HUB || {};
       thumbnail: p.thumbnail || '',
       status: ['andamento', 'pausado', 'finalizado'].includes(p.status) ? p.status : 'andamento',
       progress: Math.max(0, Math.min(100, Number(p.progress) || 0)),
-      source: p.source === 'externa' ? 'externa' : 'claude',
+      source: ['claude', 'externa', 'manual'].includes(p.source) ? p.source : 'claude',
       aiName: p.aiName || '',
       links: {
         github: p.links?.github || '',
@@ -28,59 +35,55 @@ window.HUB = window.HUB || {};
       },
       tags: Array.isArray(p.tags) ? p.tags : [],
       inPortfolio: !!p.inPortfolio,
+      // Textos que aparecem no site do portfólio (vazio = usa os dados do HUB).
+      portfolioInfo: {
+        title: pi.title || '',
+        tipo: { pt: pi.tipo?.pt || '', en: pi.tipo?.en || '' },
+        desc: { pt: pi.desc?.pt || '', en: pi.desc?.en || '' },
+        stack: Array.isArray(pi.stack) ? pi.stack : [],
+        cor: pi.cor || ''
+      },
       createdAt: p.createdAt || now,
       updatedAt: p.updatedAt || now,
       finishedAt: p.finishedAt || null
     };
   }
 
+  function defaultPortfolio() {
+    return normalizeProject({
+      id: 'portfolio',
+      title: 'Meu Portfólio',
+      description: 'Site de portfólio para o mercado de trabalho.',
+      tags: ['portfólio']
+    });
+  }
+
   function defaultState() {
     return {
       version: SCHEMA_VERSION,
       settings: { theme: 'dark' },
-      // O projeto do portfólio fica separado da lista geral (aba própria).
-      portfolio: normalizeProject({
-        id: 'portfolio',
-        title: 'Meu Portfólio',
-        description: 'Site de portfólio para o mercado de trabalho. Edite para colocar os links do GitHub e da Vercel.',
-        progress: 0,
-        tags: ['portfólio']
-      }),
+      portfolio: defaultPortfolio(),
       projects: [],
-      removedSeeds: []
+      sync: { dirty: false, remoteUpdatedAt: null }
     };
   }
 
   // Migrações: quando o formato mudar, adicione um passo aqui.
   function migrate(data) {
     if (!data || typeof data !== 'object') return defaultState();
-    // if (data.version < 2) { ...transformações...; data.version = 2; }
+    if ((data.version || 1) < 2) {
+      // v1 guardava tudo só no navegador. A partir da v2 a lista oficial é
+      // o data/projects.json; guardamos uma cópia de segurança da v1.
+      try { localStorage.setItem('hub:backup-v1', JSON.stringify(data)); } catch (e) {}
+      return { ...defaultState(), settings: { theme: 'dark', ...(data.settings || {}) } };
+    }
     return {
       version: SCHEMA_VERSION,
       settings: { theme: 'dark', ...(data.settings || {}) },
-      portfolio: normalizeProject({ ...(data.portfolio || defaultState().portfolio), id: 'portfolio' }),
+      portfolio: normalizeProject({ ...(data.portfolio || defaultPortfolio()), id: 'portfolio' }),
       projects: (data.projects || []).map(normalizeProject),
-      removedSeeds: Array.isArray(data.removedSeeds) ? data.removedSeeds : []
+      sync: { dirty: !!data.sync?.dirty, remoteUpdatedAt: data.sync?.remoteUpdatedAt || null }
     };
-  }
-
-  // Junta os projetos do js/seed.js que ainda não estão salvos no navegador.
-  // Projetos que você excluiu não voltam (ficam em removedSeeds).
-  function applySeed(st) {
-    const seed = HUB.seed || {};
-    const ids = new Set(st.projects.map(p => p.id));
-    const titles = new Set(st.projects.map(p => p.title.trim().toLowerCase()));
-    (seed.projects || []).forEach(sp => {
-      // Não duplica: pula se já existe um projeto com o mesmo id ou o mesmo nome.
-      if (ids.has(sp.id) || titles.has(sp.title.trim().toLowerCase()) || st.removedSeeds.includes(sp.id)) return;
-      st.projects.push(normalizeProject(sp));
-    });
-    const pl = seed.portfolio?.links;
-    if (pl) {
-      if (!st.portfolio.links.github) st.portfolio.links.github = pl.github || '';
-      if (!st.portfolio.links.vercel) st.portfolio.links.vercel = pl.vercel || '';
-    }
-    return st;
   }
 
   function load() {
@@ -93,7 +96,7 @@ window.HUB = window.HUB || {};
     }
   }
 
-  let state = applySeed(load());
+  let state = load();
 
   function persist() {
     try {
@@ -105,12 +108,24 @@ window.HUB = window.HUB || {};
     listeners.forEach(fn => fn(state));
   }
 
+  // Toda edição marca "alterações não publicadas".
+  function changed() {
+    state.sync.dirty = true;
+    persist();
+  }
+
   function touch(p, patch) {
     const wasDone = p.status === 'finalizado';
     Object.assign(p, patch, { updatedAt: new Date().toISOString() });
     if (p.status === 'finalizado' && !wasDone) { p.finishedAt = p.updatedAt; p.progress = 100; }
     if (p.status !== 'finalizado') p.finishedAt = null;
     return normalizeProject(p);
+  }
+
+  function applyRemote(remote) {
+    state.portfolio = normalizeProject({ ...(remote.portfolio || defaultPortfolio()), id: 'portfolio' });
+    state.projects = (remote.projects || []).map(normalizeProject);
+    state.sync = { dirty: false, remoteUpdatedAt: remote.updatedAt || null };
   }
 
   HUB.store = {
@@ -134,13 +149,12 @@ window.HUB = window.HUB || {};
           state.projects.unshift(touch(fresh, { status }));
         }
       }
-      persist();
+      changed();
     },
 
     deleteProject(id) {
       state.projects = state.projects.filter(p => p.id !== id);
-      if (id.startsWith('seed-') && !state.removedSeeds.includes(id)) state.removedSeeds.push(id);
-      persist();
+      changed();
     },
 
     toggleFinished(id) {
@@ -157,11 +171,49 @@ window.HUB = window.HUB || {};
       persist();
     },
 
+    /* ----- Sincronização com data/projects.json ----- */
+
+    // O que vai para o arquivo publicado (sem tema nem configurações).
+    publicData() {
+      return {
+        schema: SCHEMA_VERSION,
+        updatedAt: new Date().toISOString(),
+        portfolio: state.portfolio,
+        projects: state.projects
+      };
+    },
+
+    // Busca a lista oficial. Se não houver alterações locais, ela substitui a cópia do navegador.
+    // Devolve 'updated' | 'kept-local' | 'unavailable'.
+    async pull({ force = false } = {}) {
+      let remote;
+      try {
+        const res = await fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error(res.status);
+        remote = await res.json();
+      } catch (e) {
+        console.info('[HUB] data/projects.json indisponível (abrindo como arquivo local?)', e);
+        return 'unavailable';
+      }
+      if (state.sync.dirty && !force) return 'kept-local';
+      applyRemote(remote);
+      persist();
+      return 'updated';
+    },
+
+    markPublished(updatedAt) {
+      state.sync = { dirty: false, remoteUpdatedAt: updatedAt };
+      persist();
+    },
+
     exportAll() { return state; },
 
     importAll(data) {
-      state = applySeed(migrate(data));
-      persist();
+      // Aceita backups de qualquer versão (inclusive a v1).
+      if (!data || !Array.isArray(data.projects)) throw new Error('Backup sem lista de projetos');
+      state.portfolio = normalizeProject({ ...(data.portfolio || defaultPortfolio()), id: 'portfolio' });
+      state.projects = data.projects.map(normalizeProject);
+      changed();
     }
   };
 })();

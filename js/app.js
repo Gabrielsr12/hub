@@ -87,6 +87,16 @@
     f.tags.value = (p?.tags || []).join(', ');
     f.inPortfolio.checked = !!p?.inPortfolio;
     f.inPortfolio.closest('.check').hidden = id === 'portfolio';
+    const pi = p?.portfolioInfo || {};
+    f.pfTitle.value = pi.title || '';
+    f.pfCor.value = /^#[0-9a-f]{6}$/i.test(pi.cor || '') ? pi.cor : '#4070f4';
+    f.pfTipoPt.value = pi.tipo?.pt || '';
+    f.pfTipoEn.value = pi.tipo?.en || '';
+    f.pfDescPt.value = pi.desc?.pt || '';
+    f.pfDescEn.value = pi.desc?.en || '';
+    f.pfStack.value = (pi.stack || []).join(', ');
+    $('#pf-details').hidden = id === 'portfolio';
+    $('#pf-details').open = false;
     ui.otherLinks.innerHTML = (p?.links.others || []).map(C.otherLinkRow).join('');
     $('#dialog-title').textContent = id === 'portfolio' ? 'Editar portfólio' : p ? 'Editar projeto' : 'Novo projeto';
     $('#btn-delete').hidden = !p || id === 'portfolio';
@@ -116,8 +126,68 @@
         })).filter(l => l.url)
       },
       tags: f.tags.value.split(',').map(t => t.trim()).filter(Boolean),
-      inPortfolio: f.inPortfolio.checked
+      inPortfolio: f.inPortfolio.checked,
+      portfolioInfo: {
+        title: f.pfTitle.value.trim(),
+        tipo: { pt: f.pfTipoPt.value.trim(), en: f.pfTipoEn.value.trim() },
+        desc: { pt: f.pfDescPt.value.trim(), en: f.pfDescEn.value.trim() },
+        stack: f.pfStack.value.split(',').map(t => t.trim()).filter(Boolean),
+        cor: f.pfCor.value
+      }
     };
+  }
+
+  /* ---------- Publicação (data/projects.json no GitHub) ---------- */
+  const sync = { busy: false, timer: null, error: '' };
+
+  function renderSync() {
+    const el = $('#sync-status');
+    const btn = $('#btn-publish');
+    el.className = 'sync-status';
+    if (sync.busy) { el.textContent = 'Publicando…'; }
+    else if (sync.error) { el.textContent = '⚠ ' + sync.error; el.classList.add('is-dirty'); }
+    else if (store.state.sync.dirty) { el.textContent = '● Alterações não publicadas'; el.classList.add('is-dirty'); }
+    else if (store.state.sync.remoteUpdatedAt) { el.textContent = '✓ Publicado'; el.classList.add('is-ok'); }
+    else { el.textContent = ''; }
+    btn.disabled = sync.busy;
+  }
+
+  async function publish() {
+    if (!HUB.github.config().token) {
+      U.toast('Configure o token do GitHub para publicar.');
+      openSettings();
+      return;
+    }
+    sync.busy = true; sync.error = ''; renderSync();
+    try {
+      const updatedAt = await HUB.github.publish(store.publicData());
+      store.markPublished(updatedAt);
+      U.toast('Publicado! O portfólio atualiza em cerca de 1 minuto.');
+    } catch (e) {
+      sync.error = e.message;
+      U.toast('Não foi possível publicar: ' + e.message);
+    } finally {
+      sync.busy = false; renderSync();
+    }
+  }
+
+  // Depois de salvar, publica sozinho se a opção estiver ligada.
+  function autoPublish() {
+    const c = HUB.github.config();
+    if (!c.auto || !c.token || !store.state.sync.dirty) return;
+    clearTimeout(sync.timer);
+    sync.timer = setTimeout(publish, 1500);
+  }
+
+  function openSettings() {
+    const c = HUB.github.config();
+    const f = $('#settings-form').elements;
+    f.token.value = c.token;
+    f.owner.value = c.owner;
+    f.repo.value = c.repo;
+    f.branch.value = c.branch;
+    f.auto.checked = c.auto;
+    $('#settings-dialog').showModal();
   }
 
   /* ---------- Eventos ---------- */
@@ -149,7 +219,7 @@
     });
 
     // Formulário
-    ui.dialog.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => ui.dialog.close()));
+    document.querySelectorAll('dialog [data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
     ui.form.elements.progress.addEventListener('input', e => { $('#progress-out').textContent = e.target.value; });
     ui.form.elements.source.addEventListener('change', toggleAiField);
     ui.form.elements.status.addEventListener('change', e => {
@@ -197,6 +267,29 @@
       }
     });
 
+    // Publicação e configurações
+    $('#btn-publish').addEventListener('click', publish);
+    $('#btn-settings').addEventListener('click', openSettings);
+    $('#settings-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target.elements;
+      HUB.github.saveConfig({
+        token: f.token.value.trim(), owner: f.owner.value.trim(), repo: f.repo.value.trim(),
+        branch: f.branch.value.trim() || 'main', auto: f.auto.checked
+      });
+      $('#settings-dialog').close();
+      sync.error = '';
+      renderSync();
+      U.toast('Configurações salvas');
+      autoPublish();
+    });
+    $('#btn-discard').addEventListener('click', async () => {
+      if (!confirm('Descartar as alterações deste navegador e voltar para a versão publicada?')) return;
+      const r = await store.pull({ force: true });
+      $('#settings-dialog').close();
+      U.toast(r === 'updated' ? 'Voltou para a versão publicada' : 'Não consegui carregar a versão publicada.');
+    });
+
     // Backup
     $('#btn-export').addEventListener('click', () => {
       U.download(`hub-backup-${new Date().toISOString().slice(0, 10)}.json`, store.exportAll());
@@ -219,7 +312,16 @@
   }
 
   store.subscribe(render);
+  store.subscribe(renderSync);
+  store.subscribe(autoPublish);
   bind();
   render();
+  renderSync();
   showTab(location.hash === '#portfolio' ? 'portfolio' : 'projects');
+
+  // Carrega a lista oficial publicada (data/projects.json).
+  store.pull().then(r => {
+    if (r === 'kept-local') U.toast('Você tem alterações não publicadas neste navegador.');
+    renderSync();
+  });
 })();

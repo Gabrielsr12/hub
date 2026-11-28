@@ -179,6 +179,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px; }
 }
 .badge-claude { color: var(--claude); }
 .badge-externa { color: var(--external); }
+.badge-manual { color: var(--text-muted); }
 .badge-andamento { color: var(--accent); }
 .badge-pausado { color: var(--warning); }
 .badge-finalizado { color: var(--success); }
@@ -242,6 +243,22 @@ input[type="range"] { accent-color: var(--accent); }
 
 .other-link-row { display: flex; gap: 8px; margin-bottom: 8px; }
 .other-link-row .input:first-child { max-width: 160px; }
+
+/* ---------- Publicação e configurações ---------- */
+.sync-status { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+.sync-status.is-dirty { color: var(--warning); }
+.sync-status.is-ok { color: var(--success); }
+.dialog-section { font-size: 15px; margin-top: 4px; }
+.small { font-size: 13px; margin: 0; }
+.row-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+code { background: var(--bg-elev-2); padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+
+.pf-details { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.pf-details summary { cursor: pointer; font-weight: 600; }
+.pf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.pf-wide { grid-column: 1 / -1; }
+.input-color { height: 40px; padding: 4px; cursor: pointer; }
+@media (max-width: 560px) { .pf-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Toast ---------- */
 .toast {
