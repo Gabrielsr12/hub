@@ -46,15 +46,8 @@ window.HUB = window.HUB || {};
         progress: 0,
         tags: ['portfólio']
       }),
-      projects: [
-        normalizeProject({
-          title: 'HUB de Projetos',
-          description: 'Este hub: organiza meus projetos com o Claude e outras IAs, com progresso, links e portfólio.',
-          progress: 60,
-          source: 'claude',
-          tags: ['html', 'css', 'js']
-        })
-      ]
+      projects: [],
+      removedSeeds: []
     };
   }
 
@@ -66,8 +59,28 @@ window.HUB = window.HUB || {};
       version: SCHEMA_VERSION,
       settings: { theme: 'dark', ...(data.settings || {}) },
       portfolio: normalizeProject({ ...(data.portfolio || defaultState().portfolio), id: 'portfolio' }),
-      projects: (data.projects || []).map(normalizeProject)
+      projects: (data.projects || []).map(normalizeProject),
+      removedSeeds: Array.isArray(data.removedSeeds) ? data.removedSeeds : []
     };
+  }
+
+  // Junta os projetos do js/seed.js que ainda não estão salvos no navegador.
+  // Projetos que você excluiu não voltam (ficam em removedSeeds).
+  function applySeed(st) {
+    const seed = HUB.seed || {};
+    const ids = new Set(st.projects.map(p => p.id));
+    const titles = new Set(st.projects.map(p => p.title.trim().toLowerCase()));
+    (seed.projects || []).forEach(sp => {
+      // Não duplica: pula se já existe um projeto com o mesmo id ou o mesmo nome.
+      if (ids.has(sp.id) || titles.has(sp.title.trim().toLowerCase()) || st.removedSeeds.includes(sp.id)) return;
+      st.projects.push(normalizeProject(sp));
+    });
+    const pl = seed.portfolio?.links;
+    if (pl) {
+      if (!st.portfolio.links.github) st.portfolio.links.github = pl.github || '';
+      if (!st.portfolio.links.vercel) st.portfolio.links.vercel = pl.vercel || '';
+    }
+    return st;
   }
 
   function load() {
@@ -80,7 +93,7 @@ window.HUB = window.HUB || {};
     }
   }
 
-  let state = load();
+  let state = applySeed(load());
 
   function persist() {
     try {
@@ -126,6 +139,7 @@ window.HUB = window.HUB || {};
 
     deleteProject(id) {
       state.projects = state.projects.filter(p => p.id !== id);
+      if (id.startsWith('seed-') && !state.removedSeeds.includes(id)) state.removedSeeds.push(id);
       persist();
     },
 
@@ -146,7 +160,7 @@ window.HUB = window.HUB || {};
     exportAll() { return state; },
 
     importAll(data) {
-      state = migrate(data);
+      state = applySeed(migrate(data));
       persist();
     }
   };

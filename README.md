@@ -39,10 +39,15 @@ Também funciona na Vercel: importe o repositório e publique sem configuração
 index.html          estrutura da página, abas e formulário
 css/styles.css      visual; cores dos temas nas variáveis no topo
 js/utils.js         funções auxiliares (ids, segurança de links, imagens, download)
+js/seed.js          projetos cadastrados no código (aparecem em qualquer navegador)
 js/store.js         dados: formato do projeto, salvar/carregar, migrações
 js/components.js    HTML dos cards, do portfólio e das estatísticas
 js/app.js           eventos da interface e inicialização
 ```
+
+### Cadastrar um projeto direto no código
+
+Projetos em `js/seed.js` aparecem no HUB em qualquer navegador (no celular, em outro computador…). Copie um bloco, dê um `id` único começando com `seed-` e, se quiser, coloque a miniatura em `assets/thumbs/`. Projetos criados pela tela continuam salvos só no navegador.
 
 ### Como adicionar novas funções
 

@@ -20,6 +20,8 @@ HUB.utils = {
     if (!u) return '';
     if (/^https?:\/\//i.test(u)) return u;
     if (allowData && /^data:image\//i.test(u)) return u;
+    // Imagem guardada no próprio repositório (ex.: assets/thumbs/stub.png).
+    if (allowData && /^(\.\/)?[\w\-/]+\.(png|jpe?g|webp|gif|svg|avif)$/i.test(u)) return u;
     if (/^[\w.-]+\.[a-z]{2,}(\/|$)/i.test(u)) return 'https://' + u; // "github.com/x" → https://
     return '';
   },
