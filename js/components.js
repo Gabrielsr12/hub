@@ -7,8 +7,19 @@ window.HUB = window.HUB || {};
 
   const STATUS_LABEL = { andamento: 'Em andamento', pausado: 'Pausado', finalizado: 'Finalizado' };
 
+  // Endereço do site no ar (Vercel ou primeiro "outro link").
+  function liveUrl(p) {
+    return safeUrl(p.links?.vercel) || safeUrl(p.links?.others?.[0]?.url) || '';
+  }
+
+  // Miniatura: imagem escolhida por você > print automático do site > iniciais.
+  // Os prints ficam em assets/shots/<id>.jpg e são gerados pelo GitHub Actions
+  // (.github/workflows/screenshots.yml) a cada publicação e toda segunda-feira.
   function thumb(p) {
     const src = safeUrl(p.thumbnail, true);
+    if (!src && p.id && liveUrl(p)) {
+      return `<img class="is-shot" src="assets/shots/${encodeURIComponent(p.id)}.jpg" alt="${esc(p.title)}" loading="lazy" onerror="this.replaceWith(HUB.components.fallbackNode(this.alt))">`;
+    }
     if (src) return `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy" onload="if(this.naturalWidth/this.naturalHeight<1.3)this.classList.add('is-logo')" onerror="this.replaceWith(HUB.components.fallbackNode(this.alt))">`;
     return `<div class="thumb-fallback" style="background:${colorFor(p.title)}">${esc(initials(p.title))}</div>`;
   }
