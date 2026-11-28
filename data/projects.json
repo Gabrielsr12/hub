@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updatedAt": "2026-11-28T20:39:06.000Z",
+  "updatedAt": "2026-11-28T20:41:39.333Z",
   "portfolio": {
     "id": "portfolio",
     "title": "Meu Portfólio",
@@ -42,8 +42,8 @@
       "title": "Agente de Concursos",
       "description": "Bot que acompanha concursos públicos do Brasil e avisa no Telegram só o que é novo, com órgão, vagas, situação e links para material de estudo no PCI Concursos. Roda sozinho no GitHub Actions duas vezes por dia.",
       "thumbnail": "assets/thumbs/agente-concursos.png",
-      "status": "andamento",
-      "progress": 80,
+      "status": "finalizado",
+      "progress": 100,
       "source": "claude",
       "aiName": "",
       "links": {
@@ -76,8 +76,8 @@
         "cor": "#2088FF"
       },
       "createdAt": "2026-11-28T20:39:06.000Z",
-      "updatedAt": "2026-11-28T20:39:06.000Z",
-      "finishedAt": null
+      "updatedAt": "2026-11-28T20:41:37.817Z",
+      "finishedAt": "2026-11-28T20:41:37.817Z"
     },
     {
       "id": "p-bato",
