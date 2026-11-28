@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updatedAt": "2026-11-28T17:06:12.934Z",
+  "updatedAt": "2026-11-28T20:39:06.000Z",
   "portfolio": {
     "id": "portfolio",
     "title": "Meu Portfólio",
@@ -37,6 +37,48 @@
     "finishedAt": null
   },
   "projects": [
+    {
+      "id": "p-agente-concursos",
+      "title": "Agente de Concursos",
+      "description": "Bot que acompanha concursos públicos do Brasil e avisa no Telegram só o que é novo, com órgão, vagas, situação e links para material de estudo no PCI Concursos. Roda sozinho no GitHub Actions duas vezes por dia.",
+      "thumbnail": "assets/thumbs/agente-concursos.png",
+      "status": "andamento",
+      "progress": 80,
+      "source": "claude",
+      "aiName": "",
+      "links": {
+        "github": "https://github.com/Gabrielsr12/agente-de-concursos",
+        "vercel": "",
+        "others": []
+      },
+      "tags": [
+        "python",
+        "telegram",
+        "bot",
+        "github actions"
+      ],
+      "inPortfolio": false,
+      "portfolioInfo": {
+        "title": "",
+        "tipo": {
+          "pt": "Bot de automação",
+          "en": "Automation bot"
+        },
+        "desc": {
+          "pt": "",
+          "en": "A bot that tracks Brazilian public-service exams and posts only new ones to Telegram, with agency, openings, status and links to study material. Runs on its own via GitHub Actions twice a day."
+        },
+        "stack": [
+          "Python",
+          "GitHub Actions",
+          "Telegram Bot API"
+        ],
+        "cor": "#2088FF"
+      },
+      "createdAt": "2026-11-28T20:39:06.000Z",
+      "updatedAt": "2026-11-28T20:39:06.000Z",
+      "finishedAt": null
+    },
     {
       "id": "p-bato",
       "title": "Batô",
