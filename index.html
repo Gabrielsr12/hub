@@ -27,11 +27,9 @@
     </nav>
 
     <div class="topbar-actions">
-      <button class="btn btn-ghost" id="btn-export" title="Baixar backup em JSON">Exportar</button>
-      <label class="btn btn-ghost" title="Restaurar backup JSON">
-        Importar
-        <input type="file" id="input-import" accept="application/json,.json" hidden>
-      </label>
+      <span class="sync-status" id="sync-status" role="status"></span>
+      <button class="btn btn-primary" id="btn-publish" title="Gravar as alterações no GitHub (o portfólio lê de lá)">Publicar</button>
+      <button class="btn btn-icon" id="btn-settings" aria-label="Configurações" title="Configurações e backup">⚙</button>
       <button class="btn btn-icon" id="btn-theme" aria-label="Alternar tema claro/escuro" title="Alternar tema">
         <span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span>
       </button>
@@ -55,6 +53,7 @@
           <option value="">Todas as origens</option>
           <option value="claude">Claude</option>
           <option value="externa">IA externa</option>
+          <option value="manual">Sem IA</option>
         </select>
         <select id="filter-sort" class="input">
           <option value="updated">Atualizados recentemente</option>
@@ -139,6 +138,7 @@
             <select class="input" name="source">
               <option value="claude">Claude</option>
               <option value="externa">IA externa</option>
+              <option value="manual">Sem IA (feito por mim)</option>
             </select>
           </label>
           <label class="field" id="ai-name-field">
@@ -173,6 +173,19 @@
           <input type="checkbox" name="inPortfolio">
           <span>Incluir no portfólio</span>
         </label>
+
+        <details class="pf-details" id="pf-details">
+          <summary>Como aparece no portfólio <small class="muted">(opcional: vazio usa os dados acima)</small></summary>
+          <div class="pf-grid">
+            <label class="field"><span>Nome no portfólio</span><input class="input" name="pfTitle" placeholder="Igual ao nome do projeto"></label>
+            <label class="field"><span>Cor da capa</span><input class="input input-color" type="color" name="pfCor" value="#4070f4"></label>
+            <label class="field"><span>Tipo (PT)</span><input class="input" name="pfTipoPt" placeholder="Aplicação web"></label>
+            <label class="field"><span>Tipo (EN)</span><input class="input" name="pfTipoEn" placeholder="Web app"></label>
+            <label class="field pf-wide"><span>Descrição (PT)</span><textarea class="input" name="pfDescPt" rows="3" placeholder="Usa a descrição do projeto se ficar vazio"></textarea></label>
+            <label class="field pf-wide"><span>Descrição (EN)</span><textarea class="input" name="pfDescEn" rows="3" placeholder="Usa a descrição em português se ficar vazio"></textarea></label>
+            <label class="field pf-wide"><span>Tecnologias (separadas por vírgula)</span><input class="input" name="pfStack" placeholder="React, Vite, JavaScript"></label>
+          </div>
+        </details>
       </div>
 
       <footer class="dialog-foot">
@@ -184,12 +197,55 @@
     </form>
   </dialog>
 
+  <!-- ===== CONFIGURAÇÕES ===== -->
+  <dialog id="settings-dialog" class="dialog">
+    <form id="settings-form" method="dialog">
+      <header class="dialog-head">
+        <h2>Configurações</h2>
+        <button type="button" class="btn btn-icon" data-close aria-label="Fechar">✕</button>
+      </header>
+      <div class="dialog-body">
+        <h3 class="dialog-section">Publicar no GitHub</h3>
+        <p class="muted small">Ao publicar, o HUB grava o arquivo <code>data/projects.json</code> no repositório. O portfólio lê esse arquivo, então ele se atualiza sozinho em cerca de 1 minuto.</p>
+        <label class="field">
+          <span>Token do GitHub</span>
+          <input class="input" name="token" type="password" autocomplete="off" placeholder="github_pat_…">
+        </label>
+        <p class="muted small">Crie em <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub → Fine-grained tokens</a>: em <em>Repository access</em> escolha só o repositório <strong>hub</strong>, e em <em>Permissions → Contents</em> marque <strong>Read and write</strong>. O token fica salvo só neste navegador.</p>
+        <div class="row">
+          <label class="field"><span>Usuário</span><input class="input" name="owner"></label>
+          <label class="field"><span>Repositório</span><input class="input" name="repo"></label>
+          <label class="field"><span>Branch</span><input class="input" name="branch"></label>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="auto">
+          <span>Publicar automaticamente sempre que eu salvar</span>
+        </label>
+
+        <h3 class="dialog-section">Backup</h3>
+        <div class="row-buttons">
+          <button type="button" class="btn btn-ghost" id="btn-export">Exportar backup (JSON)</button>
+          <label class="btn btn-ghost">
+            Importar backup
+            <input type="file" id="input-import" accept="application/json,.json" hidden>
+          </label>
+          <button type="button" class="btn btn-ghost" id="btn-discard">Descartar alterações não publicadas</button>
+        </div>
+      </div>
+      <footer class="dialog-foot">
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+      </footer>
+    </form>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Ordem importa: utilitários → dados → interface → inicialização -->
   <script src="js/utils.js"></script>
-  <script src="js/seed.js"></script>
   <script src="js/store.js"></script>
+  <script src="js/github.js"></script>
   <script src="js/components.js"></script>
   <script src="js/app.js"></script>
 </body>

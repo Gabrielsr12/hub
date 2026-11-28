@@ -2,7 +2,7 @@
 
 Hub pessoal para organizar todos os meus projetos feitos com o Claude ou com IAs externas: progresso, status, links (GitHub, Vercel e outros), miniatura e uma aba separada para o projeto do portfólio.
 
-Feito em **HTML, CSS e JavaScript puros**, sem build. Basta abrir o `index.html` no navegador.
+Feito em **HTML, CSS e JavaScript puros**, sem build. Para ver a lista publicada, abra pelo GitHub Pages (ou um servidor local, ex.: `npx serve`); abrindo o `index.html` direto como arquivo a lista começa vazia.
 
 ## Funcionalidades
 
@@ -15,15 +15,28 @@ Feito em **HTML, CSS e JavaScript puros**, sem build. Basta abrir o `index.html`
 - Painel com totais e progresso médio
 - Tema **azul marinho** (padrão) e **tema claro** pelo botão ☀/☾
 - Aba **Portfólio**: card do próprio projeto de portfólio + lista dos projetos marcados com “Incluir no portfólio”
-- **Exportar / Importar** backup em JSON e exportar só a lista do portfólio
+- **Publicar** a lista no GitHub, que alimenta o portfólio automaticamente
+- **Exportar / Importar** backup em JSON
 
-## Onde os dados ficam
+## Onde os dados ficam (e como o portfólio se atualiza)
 
-Os dados ficam salvos no `localStorage` do navegador. Isso significa que:
+A lista oficial de projetos é o arquivo **`data/projects.json`** deste repositório.
 
-- cada navegador/computador tem os seus próprios dados;
-- limpar os dados do navegador apaga o HUB. **Use "Exportar" de vez em quando** para guardar um backup `.json`;
-- para levar os dados para outro computador, exporte em um e importe no outro.
+1. O HUB carrega esse arquivo ao abrir.
+2. Quando você edita, a mudança fica salva no navegador e aparece **"● Alterações não publicadas"**.
+3. Clique em **Publicar** (ou deixe "Publicar automaticamente" ligado). O HUB grava o `data/projects.json` no GitHub.
+4. O GitHub Pages atualiza em cerca de 1 minuto, e o **portfólio** (que lê `https://gabrielsr12.github.io/hub/data/projects.json`) passa a mostrar a lista nova. Só entram no portfólio os projetos com **"Incluir no portfólio"** marcado.
+
+### Configurar a publicação (uma vez por navegador)
+
+1. Crie um token em <https://github.com/settings/personal-access-tokens/new> (Fine-grained):
+   - *Repository access*: **Only select repositories → hub**
+   - *Permissions → Repository permissions → Contents*: **Read and write**
+2. No HUB, clique em **⚙** e cole o token. Ele fica salvo só naquele navegador.
+
+No campo **"Como aparece no portfólio"** de cada projeto você define nome, tipo, descrição em PT/EN, tecnologias e cor da capa. Campos vazios usam os dados normais do projeto.
+
+Backup: em **⚙** você exporta/importa um `.json` com tudo.
 
 ## Publicar no GitHub Pages
 
@@ -39,19 +52,16 @@ Também funciona na Vercel: importe o repositório e publique sem configuração
 index.html          estrutura da página, abas e formulário
 css/styles.css      visual; cores dos temas nas variáveis no topo
 js/utils.js         funções auxiliares (ids, segurança de links, imagens, download)
-js/seed.js          projetos cadastrados no código (aparecem em qualquer navegador)
+data/projects.json  lista oficial de projetos (lida pelo HUB e pelo portfólio)
+js/github.js        publicação do data/projects.json pela API do GitHub
 js/store.js         dados: formato do projeto, salvar/carregar, migrações
 js/components.js    HTML dos cards, do portfólio e das estatísticas
 js/app.js           eventos da interface e inicialização
 ```
 
-### Cadastrar um projeto direto no código
-
-Projetos em `js/seed.js` aparecem no HUB em qualquer navegador (no celular, em outro computador…). Copie um bloco, dê um `id` único começando com `seed-` e, se quiser, coloque a miniatura em `assets/thumbs/`. Projetos criados pela tela continuam salvos só no navegador.
-
 ### Como adicionar novas funções
 
 - **Novo campo no projeto:** adicione em `normalizeProject()` no `store.js` (com valor padrão), no formulário do `index.html`, em `openForm()`/`readForm()` no `app.js` e na exibição em `components.js`.
 - **Mudar o formato dos dados:** aumente `SCHEMA_VERSION` e escreva o passo em `migrate()`, para os dados antigos continuarem funcionando.
-- **Trocar o localStorage por um banco online** (Supabase, Firebase…): reescreva só `load()` e `persist()` no `store.js`.
+- **Trocar o GitHub por um banco online** (Supabase, Firebase…): reescreva `pull()` no `store.js` e `publish()` no `github.js`.
 - **Nova aba:** adicione um botão `.tab` com `data-tab="nome"` e uma `<section id="tab-nome" class="tab-panel">`.

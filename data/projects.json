@@ -1,0 +1,372 @@
+{
+  "schema": 2,
+  "updatedAt": "2026-11-28T16:22:48.562Z",
+  "portfolio": {
+    "id": "portfolio",
+    "title": "Meu Portfólio",
+    "description": "Site de portfólio para o mercado de trabalho.",
+    "thumbnail": "",
+    "status": "andamento",
+    "progress": 80,
+    "source": "claude",
+    "aiName": "",
+    "links": {
+      "github": "https://github.com/Gabrielsr12/portifolio-gabriel-souza-ramos",
+      "vercel": "https://gabrielramos.vercel.app/",
+      "others": []
+    },
+    "tags": [
+      "portfólio"
+    ],
+    "inPortfolio": false,
+    "createdAt": "2026-11-28T16:22:48.562Z",
+    "updatedAt": "2026-11-28T16:22:48.562Z",
+    "finishedAt": null
+  },
+  "projects": [
+    {
+      "id": "p-bato",
+      "title": "Batô",
+      "description": "Site da Batô (batata recheada): cardápio com pedidos e painel do lojista. Inclui o site antigo e o controle financeiro.",
+      "thumbnail": "assets/thumbs/bato.png",
+      "status": "andamento",
+      "progress": 80,
+      "source": "claude",
+      "links": {
+        "others": [
+          {
+            "label": "Site antigo",
+            "url": "https://bato-landing-page.vercel.app"
+          },
+          {
+            "label": "Repo site antigo",
+            "url": "https://github.com/Gabrielsr12/Bato"
+          },
+          {
+            "label": "Batô Finanças",
+            "url": "https://github.com/Gabrielsr12/bato-financas"
+          }
+        ],
+        "github": "https://github.com/Gabrielsr12/bato-landing-page",
+        "vercel": "https://bato-cardapio.vercel.app"
+      },
+      "tags": [
+        "batô",
+        "cardápio",
+        "pedidos"
+      ],
+      "createdAt": "2026-11-28T16:22:48.562Z",
+      "updatedAt": "2026-11-28T16:22:48.562Z",
+      "inPortfolio": true,
+      "portfolioInfo": {
+        "title": "Batô — Cardápio digital",
+        "tipo": {
+          "pt": "Aplicação web para cliente",
+          "en": "Web app for a client"
+        },
+        "desc": {
+          "pt": "Cardápio online completo para uma casa de batata recheada em Barra Mansa. O cliente monta o pedido com complementos e combos, e o carrinho fecha direto no WhatsApp da loja. Construí também o painel do lojista: cadastro de produtos, categorias, combos, recorte de fotos, backup e restauração, com login protegido por senha com hash e sessão que expira.",
+          "en": "A complete online menu for a stuffed-potato restaurant in Barra Mansa. Customers build an order with add-ons and combos, and checkout hands off to the shop WhatsApp. I also built the owner panel: products, categories, combos, photo cropping, backup and restore, behind a password login with hashed credentials and expiring sessions."
+        },
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Serverless",
+          "Redis"
+        ],
+        "cor": "#7C3FC4"
+      }
+    },
+    {
+      "id": "p-stub",
+      "title": "STUB",
+      "description": "Diário de filmes e séries: registre o que assistiu, dê notas, escreva resenhas, monte coleções e acompanhe o que os amigos estão vendo. Funciona como app (PWA).",
+      "thumbnail": "assets/thumbs/stub.png",
+      "status": "andamento",
+      "progress": 80,
+      "source": "claude",
+      "links": {
+        "others": [],
+        "github": "https://github.com/Gabrielsr12/stub",
+        "vercel": "https://stub-taupe.vercel.app"
+      },
+      "tags": [
+        "pwa",
+        "filmes",
+        "séries"
+      ],
+      "createdAt": "2026-11-28T16:22:48.562Z",
+      "updatedAt": "2026-11-28T16:22:48.562Z",
+      "inPortfolio": true,
+      "portfolioInfo": {
+        "title": "Stub - um diário de cinema",
+        "tipo": {
+          "pt": "Aplicação em React",
+          "en": "React app"
+        },
+        "desc": {
+          "pt": "STUB é uma rede social para filmes e séries que combina diário de cinema, avaliações, comentários, coleções, favoritos, watchlist, estatísticas e sistema de conquistas, utilizando a API do TMDB.",
+          "en": "STUB is a social platform for movies and TV shows that combines a movie diary, ratings, reviews, collections, favorites, watchlists, statistics, and an achievement system, powered by the TMDB API."
+        },
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Serverless",
+          "Redis"
+        ],
+        "cor": "#2ECC71"
+      }
+    },
+    {
+      "id": "p-pit-wall",
+      "title": "Pit Wall — F1 Stats",
+      "description": "Painel de estatísticas de Fórmula 1.",
+      "status": "andamento",
+      "progress": 80,
+      "source": "claude",
+      "links": {
+        "others": [],
+        "github": "https://github.com/Gabrielsr12/pit-wall",
+        "vercel": "https://pit-wall-f1-stats.vercel.app"
+      },
+      "tags": [
+        "f1",
+        "vite",
+        "estatísticas"
+      ],
+      "createdAt": "2026-11-28T16:22:48.562Z",
+      "updatedAt": "2026-11-28T16:22:48.562Z",
+      "inPortfolio": true,
+      "portfolioInfo": {
+        "title": "Pit Wall",
+        "tipo": {
+          "pt": "Aplicação em React",
+          "en": "React app"
+        },
+        "desc": {
+          "pt": "Painel de estatísticas de corrida de Fórmula 1, feito em React com Vite. Foi onde testei consumo de dados de corrida e organização de estado numa interface densa de números.",
+          "en": "A Formula 1 race statistics dashboard built in React with Vite. This is where I worked through consuming race data and organising state in a number-dense interface."
+        },
+        "stack": [
+          "React",
+          "Vite",
+          "JavaScript"
+        ],
+        "cor": "#E0313A"
+      }
+    },
+    {
+      "id": "p-cadeado-pass",
+      "title": "Cadeado PASS",
+      "description": "Gerador de senhas fortes para qualquer finalidade. Também funciona como extensão do Google Chrome, então a senha nasce já no navegador.",
+      "thumbnail": "",
+      "status": "finalizado",
+      "progress": 100,
+      "source": "manual",
+      "aiName": "",
+      "links": {
+        "github": "https://github.com/Gabrielsr12/cadeado-password",
+        "vercel": "https://gabrielsr12.github.io/cadeado-password/",
+        "others": []
+      },
+      "tags": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "createdAt": "2026-11-28T16:22:48.562Z",
+      "updatedAt": "2026-11-28T16:22:48.562Z",
+      "finishedAt": "2026-11-28T16:22:48.562Z",
+      "inPortfolio": true,
+      "portfolioInfo": {
+        "title": "Cadeado PASS",
+        "tipo": {
+          "pt": "Aplicação web + extensão",
+          "en": "Web app + extension"
+        },
+        "desc": {
+          "pt": "Gerador de senhas fortes para qualquer finalidade. Também funciona como extensão do Google Chrome, então a senha nasce já no navegador.",
+          "en": "Strong password generator for any purpose. It also runs as a Google Chrome extension, so the password is created right in the browser."
+        },
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ],
+        "cor": "#4070F4"
+      }
+    },
+    {
+      "id": "p-notepad-online",
+      "title": "Notepad Online",
+      "description": "Bloco de notas no navegador. Você escreve e salva o arquivo direto na pasta que quiser do seu dispositivo, sem cadastro e sem nuvem.",
+      "thumbnail": "",
+      "status": "finalizado",
+      "progress": 100,
+      "source": "manual",
+      "aiName": "",
+      "links": {
+        "github": "https://github.com/Gabrielsr12/notepadonline",
+        "vercel": "https://gabrielsr12.github.io/notepadonline/",
+        "others": []
+      },
+      "tags": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "createdAt": "2026-11-28T16:22:48.562Z",
+      "updatedAt": "2026-11-28T16:22:48.562Z",
+      "finishedAt": "2026-11-28T16:22:48.562Z",
+      "inPortfolio": true,
+      "portfolioInfo": {
+        "title": "Notepad Online",
+        "tipo": {
+          "pt": "Aplicação web",
+          "en": "Web app"
+        },
+        "desc": {
+          "pt": "Bloco de notas no navegador. Você escreve e salva o arquivo direto na pasta que quiser do seu dispositivo, sem cadastro e sem nuvem.",
+          "en": "Notepad in the browser. Write and save the file straight to any folder on your device — no sign-up, no cloud."
+        },
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ],
+        "cor": "#2ECC71"
+      }
+    },
+    {
+      "id": "p-radar-bato",
+      "title": "Radar Batô",
+      "description": "Bot que busca tendências do nicho no Google todo dia e um painel que transforma isso em pauta de posts, com kanban de conteúdo.",
+      "thumbnail": "assets/thumbs/radar-bato.png",
+      "status": "andamento",
+      "progress": 80,
+      "source": "claude",
+      "links": {
+        "others": [],
+        "github": "https://github.com/Gabrielsr12/radar-bato",
+        "vercel": "https://radar-bato.vercel.app"
+      },
+      "tags": [
+        "next.js",
+        "supabase",
+        "bot",
+        "batô"
+      ],
+      "createdAt": "2026-11-28T16:22:48.562Z",
+      "updatedAt": "2026-11-28T16:22:48.562Z",
+      "inPortfolio": false
+    },
+    {
+      "id": "p-rumo",
+      "title": "Rumo — planejador de viagens",
+      "description": "Monte uma viagem adicionando lugares e veja no mapa a sequência, as rotas reais, distâncias, tempos, meios de transporte, a agenda de cada dia e alertas de horário.",
+      "status": "andamento",
+      "progress": 80,
+      "source": "claude",
+      "links": {
+        "others": [],
+        "github": "https://github.com/Gabrielsr12/rumo-travel",
+        "vercel": "https://rumo-viagens.vercel.app"
+      },
+      "tags": [
+        "viagem",
+        "next.js",
+        "mapa"
+      ],
+      "createdAt": "2026-11-28T16:22:48.562Z",
+      "updatedAt": "2026-11-28T16:22:48.562Z",
+      "inPortfolio": false
+    },
+    {
+      "id": "p-valorant-protocolo",
+      "title": "Valorant Protocolo",
+      "description": "Projeto de Valorant, com uma API pessoal (vlrggapi) para os dados.",
+      "status": "andamento",
+      "progress": 80,
+      "source": "claude",
+      "links": {
+        "others": [
+          {
+            "label": "API (vlrggapi)",
+            "url": "https://vlrggapi-pessoal.vercel.app"
+          }
+        ],
+        "github": "",
+        "vercel": "https://valorant-protocolo.vercel.app"
+      },
+      "tags": [
+        "valorant",
+        "games"
+      ],
+      "createdAt": "2026-11-28T16:22:48.562Z",
+      "updatedAt": "2026-11-28T16:22:48.562Z",
+      "inPortfolio": false
+    },
+    {
+      "id": "p-giro",
+      "title": "Giro — newsletter",
+      "description": "Newsletter de notícias do Brasil: landing page e API serverless que busca notícias automaticamente, separadas por tema (Poder, Dinheiro, Tela & Código, Cultura, Campo).",
+      "status": "andamento",
+      "progress": 80,
+      "source": "claude",
+      "links": {
+        "others": [],
+        "github": "https://github.com/Gabrielsr12/giro-news",
+        "vercel": "https://giro-newsletter.vercel.app"
+      },
+      "tags": [
+        "notícias",
+        "newsletter",
+        "api"
+      ],
+      "createdAt": "2026-11-28T16:22:48.562Z",
+      "updatedAt": "2026-11-28T16:22:48.562Z",
+      "inPortfolio": false,
+      "portfolioInfo": {
+        "title": "Giro",
+        "tipo": {
+          "pt": "Agregador de notícias",
+          "en": "News aggregator"
+        },
+        "desc": {
+          "pt": "Resumo diário do noticiário brasileiro em cinco frentes: poder, dinheiro, tecnologia, cultura e futebol. Uma função serverless lê fontes públicas e devolve as matérias já separadas por categoria. O visual foge do dark mode de propósito — papel, serifa e leitura em coluna única.",
+          "en": "A daily digest of Brazilian news across five fronts: politics, economy, tech, culture and football. A serverless function reads public sources and returns stories already sorted by category. The look deliberately avoids dark mode — paper, serif type and a single reading column."
+        },
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Serverless"
+        ],
+        "cor": "#96631C"
+      }
+    },
+    {
+      "id": "p-hub",
+      "title": "HUB de Projetos",
+      "description": "Este hub: organiza meus projetos com o Claude e outras IAs, com progresso, links e portfólio.",
+      "status": "andamento",
+      "progress": 70,
+      "source": "claude",
+      "links": {
+        "others": [],
+        "github": "https://github.com/Gabrielsr12/hub",
+        "vercel": "https://gabrielsr12.github.io/hub/"
+      },
+      "tags": [
+        "html",
+        "css",
+        "js"
+      ],
+      "createdAt": "2026-11-28T16:22:48.562Z",
+      "updatedAt": "2026-11-28T16:22:48.562Z",
+      "inPortfolio": false
+    }
+  ]
+}
