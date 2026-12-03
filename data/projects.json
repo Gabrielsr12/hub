@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updatedAt": "2026-11-28T20:41:39.333Z",
+  "updatedAt": "2026-12-03T02:31:34.000Z",
   "portfolio": {
     "id": "portfolio",
     "title": "Meu Portfólio",
@@ -37,6 +37,50 @@
     "finishedAt": null
   },
   "projects": [
+    {
+      "id": "p-poke-hub",
+      "title": "POKE HUB",
+      "description": "Hub de jogos Pokémon em estilo console retrô: Pokédex com os 1.025 Pokémon, \"Quem é esse Pokémon?\", batalha de cartas contra a CPU, captura com Poké Bolas e PC, e ranking online dos treinadores.",
+      "thumbnail": "",
+      "status": "andamento",
+      "progress": 80,
+      "source": "claude",
+      "aiName": "",
+      "links": {
+        "github": "https://github.com/Gabrielsr12/pokemon-hub",
+        "vercel": "https://pokemon-hub-green.vercel.app",
+        "others": []
+      },
+      "tags": [
+        "pokémon",
+        "jogos",
+        "javascript",
+        "supabase"
+      ],
+      "inPortfolio": false,
+      "portfolioInfo": {
+        "title": "",
+        "tipo": {
+          "pt": "Jogo web",
+          "en": "Web game"
+        },
+        "desc": {
+          "pt": "",
+          "en": "A retro-console style hub of Pokémon games: a Pokédex with all 1,025 Pokémon, \"Who's that Pokémon?\", a card battle against the CPU, catching with Poké Balls and a PC box, and an online trainer leaderboard."
+        },
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Supabase",
+          "PokéAPI"
+        ],
+        "cor": "#E3350D"
+      },
+      "createdAt": "2026-12-03T02:31:34.000Z",
+      "updatedAt": "2026-12-03T02:31:34.000Z",
+      "finishedAt": null
+    },
     {
       "id": "p-agente-concursos",
       "title": "Agente de Concursos",
